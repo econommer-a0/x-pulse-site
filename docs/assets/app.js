@@ -1,54 +1,70 @@
 (function () {
-  var THEME_KEY = "x-pulse-theme";
+  // Theme toggle is handled by an inline page script so a stale cached
+  // copy of this file cannot leave the buttons inert. Skip if that ran.
+  if (!window.__xpTheme) {
+    var THEME_KEY = "x-pulse-theme";
 
-  function storedTheme() {
-    try {
-      var t = localStorage.getItem(THEME_KEY);
-      if (t === "light" || t === "dark") return t;
-    } catch (e) {}
-    return null;
-  }
-
-  function systemTheme() {
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-
-  function currentTheme() {
-    return storedTheme() || systemTheme();
-  }
-
-  function applyTheme(theme, persist) {
-    if (theme !== "light" && theme !== "dark") return;
-    document.documentElement.setAttribute("data-theme", theme);
-    if (persist) {
-      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    function storedTheme() {
+      try {
+        var t = localStorage.getItem(THEME_KEY);
+        if (t === "light" || t === "dark") return t;
+      } catch (e) {}
+      return null;
     }
-    syncToggle(theme);
-  }
 
-  function syncToggle(theme) {
+    function systemTheme() {
+      try {
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      } catch (e) {
+        return "light";
+      }
+    }
+
+    function currentTheme() {
+      return storedTheme() || systemTheme();
+    }
+
+    function applyTheme(theme, persist) {
+      if (theme !== "light" && theme !== "dark") return;
+      document.documentElement.setAttribute("data-theme", theme);
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      }
+      syncToggle(theme);
+    }
+
+    function syncToggle(theme) {
+      document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-set") === theme ? "true" : "false");
+      });
+    }
+
+    function onToggleClick(e) {
+      var el = e.target;
+      if (el && el.nodeType === 3) el = el.parentNode;
+      var btn = el && el.closest ? el.closest("[data-theme-set]") : el;
+      if (!btn || !btn.getAttribute) return;
+      applyTheme(btn.getAttribute("data-theme-set"), true);
+    }
+
+    window.__xpTheme = true;
+    applyTheme(currentTheme(), false);
     document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-set") === theme ? "true" : "false");
+      btn.addEventListener("click", onToggleClick);
     });
-  }
 
-  applyTheme(currentTheme(), false);
-
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-theme-set]");
-    if (!btn) return;
-    applyTheme(btn.getAttribute("data-theme-set"), true);
-  });
-
-  if (window.matchMedia) {
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    var onChange = function () {
-      if (!storedTheme()) applyTheme(systemTheme(), false);
-    };
-    if (mq.addEventListener) mq.addEventListener("change", onChange);
-    else if (mq.addListener) mq.addListener(onChange);
+    try {
+      if (window.matchMedia) {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var onChange = function () {
+          if (!storedTheme()) applyTheme(systemTheme(), false);
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      }
+    } catch (e) {}
   }
 
   function press(group, btn) {

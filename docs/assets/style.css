@@ -115,9 +115,15 @@ nav.top a { color: var(--muted); }
 nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: none; }
 .meta-line { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--faint); }
 
+.header-tools, .theme-toggle, .theme-toggle button {
+  pointer-events: auto;
+}
 .theme-toggle {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   gap: 0;
   border: 1px solid var(--line);
   border-radius: 99px;
@@ -125,17 +131,28 @@ nav.top a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decor
   background: var(--paper);
 }
 .theme-toggle button {
+  appearance: none;
+  -webkit-appearance: none;
   font: inherit;
   font-size: 0.82rem;
-  padding: 0.28rem 0.8rem;
+  font-weight: 600;
+  min-height: 2.5rem;
+  min-width: 3.2rem;
+  padding: 0.28rem 0.85rem;
   border: 0;
+  margin: 0;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .theme-toggle button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
+  font-weight: 700;
 }
 
 section { margin: 0 0 2.5rem; }

@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>X Pulse · 往日</title>
   <script>(function(){try{var t=localStorage.getItem("x-pulse-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=7d66c3eab5">
+  <style id="xp-theme-inline">
+.theme-toggle{position:relative;z-index:2;display:inline-flex;flex-shrink:0;border:1px solid var(--line,#ddd8cc);border-radius:99px;overflow:hidden;background:var(--paper,#fffcf7)}
+.theme-toggle button{appearance:none;-webkit-appearance:none;font:inherit;font-size:.82rem;font-weight:600;min-height:2.5rem;min-width:3.2rem;padding:.28rem .85rem;border:0;margin:0;background:transparent;color:var(--muted,#5c5850);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;pointer-events:auto;-webkit-user-select:none;user-select:none}
+.theme-toggle button[aria-pressed="true"]{background:var(--ink,#1a1916);color:var(--paper,#fffcf7);font-weight:700}
+@media (prefers-color-scheme: dark){
+:root{--bg:#12110f;--paper:#1c1b18;--ink:#f4f0e6;--muted:#c4bfb3;--faint:#b4aea0;--line:#3f3c34;--bull:#5ad68e;--bear:#ff8b80;--chip:#2a2823;--chip-ink:#f4f0e6;--accent:#f4f0e6;--link:#f4f0e6;--bar-neutral:#8a8478;color-scheme:dark}
+}
+html[data-theme="light"]{--bg:#f6f4ef;--paper:#fffcf7;--ink:#1a1916;--muted:#5c5850;--faint:#6e6a62;--line:#ddd8cc;--bull:#0d6b3d;--bear:#9b1c1c;--chip:#efebe3;--chip-ink:#1a1916;--accent:#1a1916;--link:#1a1916;--bar-neutral:#8a857b;color-scheme:light}
+html[data-theme="dark"]{--bg:#12110f;--paper:#1c1b18;--ink:#f4f0e6;--muted:#c4bfb3;--faint:#b4aea0;--line:#3f3c34;--bull:#5ad68e;--bear:#ff8b80;--chip:#2a2823;--chip-ink:#f4f0e6;--accent:#f4f0e6;--link:#f4f0e6;--bar-neutral:#8a8478;color-scheme:dark}
+html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f4f0e6;color:#1c1b18}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -20,7 +31,7 @@
         </nav>
         <div class="theme-toggle" role="group" aria-label="外觀"><button type="button" data-theme-set="light" aria-pressed="false">淺色</button><button type="button" data-theme-set="dark" aria-pressed="false">深色</button></div>
       </div>
-      <p class="meta-line">站點建立 2026-12-06 14:17 AEDT</p>
+      <p class="meta-line">站點建立 2026-12-06 14:25 AEDT</p>
     </header>
     <section>
       <h2>存檔</h2>
@@ -30,6 +41,69 @@
       <p>X Pulse 根據 X 上嘅公開帖文整理，係其他人嘅講法同抽樣統計，唔代表投資建議。</p>
     </footer>
   </div>
-  <script src="../assets/app.js"></script>
+  <script>
+(function(){
+  if (window.__xpTheme) return;
+  window.__xpTheme = true;
+  var KEY = "x-pulse-theme";
+  function stored(){
+    try {
+      var t = localStorage.getItem(KEY);
+      if (t === "light" || t === "dark") return t;
+    } catch (e) {}
+    return null;
+  }
+  function system(){
+    try {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    } catch (e) { return "light"; }
+  }
+  function current(){ return stored() || system(); }
+  function sync(theme){
+    var btns = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-theme-set") === theme ? "true" : "false");
+    }
+  }
+  function apply(theme, persist){
+    if (theme !== "light" && theme !== "dark") return;
+    document.documentElement.setAttribute("data-theme", theme);
+    if (persist) {
+      try { localStorage.setItem(KEY, theme); } catch (e) {}
+    }
+    sync(theme);
+  }
+  function onToggleClick(e){
+    var el = e.target;
+    if (el && el.nodeType === 3) el = el.parentNode;
+    var btn = el && el.closest ? el.closest("[data-theme-set]") : el;
+    if (!btn || !btn.getAttribute) return;
+    var theme = btn.getAttribute("data-theme-set");
+    if (theme !== "light" && theme !== "dark") return;
+    if (e.preventDefault) e.preventDefault();
+    apply(theme, true);
+  }
+  function bind(){
+    var btns = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute("data-xp-theme-bound")) continue;
+      btns[i].setAttribute("data-xp-theme-bound", "1");
+      btns[i].addEventListener("click", onToggleClick);
+    }
+    apply(current(), false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+  try {
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onChange = function(){ if (!stored()) apply(system(), false); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  } catch (e) {}
+})();
+</script>
+  <script src="../assets/app.js?v=123c38d80c"></script>
 </body>
 </html>
