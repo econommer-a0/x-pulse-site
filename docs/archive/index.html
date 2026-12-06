@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>X Pulse · 往日</title>
+  <script>(function(){try{var t=localStorage.getItem("x-pulse-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -12,11 +13,14 @@
       <p class="brand"><a href="../index.html">X Pulse</a></p>
       <h1>往日</h1>
       <p class="lede">按美東交易日存檔嘅 X 每日熱議。</p>
-      <nav class="top">
-        <a href="../index.html">最新</a>
-        <a href="index.html" aria-current="page">往日</a>
-      </nav>
-      <p class="meta-line">站點建立 2026-12-06 13:33 AEDT</p>
+      <div class="header-tools">
+        <nav class="top">
+          <a href="../index.html">最新</a>
+          <a href="index.html" aria-current="page">往日</a>
+        </nav>
+        <div class="theme-toggle" role="group" aria-label="外觀"><button type="button" data-theme-set="light" aria-pressed="false">淺色</button><button type="button" data-theme-set="dark" aria-pressed="false">深色</button></div>
+      </div>
+      <p class="meta-line">站點建立 2026-12-06 14:17 AEDT</p>
     </header>
     <section>
       <h2>存檔</h2>
@@ -26,5 +30,6 @@
       <p>X Pulse 根據 X 上嘅公開帖文整理，係其他人嘅講法同抽樣統計，唔代表投資建議。</p>
     </footer>
   </div>
+  <script src="../assets/app.js"></script>
 </body>
 </html>
