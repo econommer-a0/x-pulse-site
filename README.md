@@ -4,4 +4,4 @@ Public static site for X Pulse, generated from `docs/` in the private repository
 
 Do not edit this repository by hand. Publish with `/workspace/x-pulse-ops/publish-site.sh`.
 
-Source revision: `x-pulse@d7ec4c1` (`d7ec4c1c69baf21da2850ec0a5132e6eb02f37d1`).
+Source revision: `x-pulse@614e6d2` (`614e6d295516c4c99f2077747a30030c356366e3`).
